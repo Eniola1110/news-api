@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nigeria News</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Nigeria News</h1>
+
+      <div class="search-bar">
+        <input type="text" v-model="searchQuery" 
+        placeholder="Search news...">
+        <button @click="searchNews">Search</button>
+      </div>
+
+      <div class="categories">
+        <button
+        v-for="cat in categories"
+        :key="cat"
+        :class="{ active: activeCategory === cat}"
+        @click="fetchByCategory(cat)"
+        >
+        {{cat}}
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <p v-if="loading" class="loading">Loading news...</p>
+      <p v-if="error" class="error">{{ error }}</p>
+
+      <div class="news-grid" v-if="!loading && !error">
+         <div class="card" v-for="article in articles" :key="article.url">
+      <img :src="article.image || 'https://via.placeholder.com/300x180?text=No+Image'" :alt="article.title" />
+          <div class="card-body">
+            <span class="source">{{ article.source.name }}</span>
+            <h3>{{ article.title }}</h3>
+            <p>{{ article.description}}</p>
+            <a :href="article.url" target="_blank">Read more</a>
+          </div>
+         </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
